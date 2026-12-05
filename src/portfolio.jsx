@@ -21,22 +21,11 @@ const RESUME = "/resume.pdf";
 
 const navItems = [
   { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
-
-const aboutPoints = [
-  "Software development",
-  "Backend engineering",
-  "Web applications",
-  "AI integrations",
-  "Business workflow automation",
-  "Continuous learning",
-];
-
 
 // WEBSITE DEVELOPMENT PROJECTS
 const websiteProjects = [
@@ -172,8 +161,6 @@ const websiteProjects = [
   },
 ];
 
-
-
 // AI & BUSINESS AUTOMATION PROJECTS
 const automationProjects = [
   {
@@ -185,7 +172,8 @@ const automationProjects = [
     image: "",
 
     // ADD YOUR ADDITIONAL SCREENSHOTS HERE
-    // Example: [
+    // Example:
+    // [
     //   "/projects/lead-qualification/workflow.png",
     //   "/projects/lead-qualification/crm.png",
     //   "/projects/lead-qualification/results.png",
@@ -330,7 +318,6 @@ const automationProjects = [
     ],
   },
 ];
-
 
 const skillGroups = [
   {
@@ -575,7 +562,6 @@ const GalleryModal = ({ images, title, onClose }) => {
 };
 
 // Shared case-study layout for website and automation projects.
-
 const ProjectCase = ({ project, index }) => {
   const [open, setOpen] = useState(false);
 
@@ -837,7 +823,6 @@ const ProjectCase = ({ project, index }) => {
     </motion.article>
   );
 };
-
 
 // Projects are displayed in two distinct collections.
 const ProjectsSection = () => {
@@ -1197,48 +1182,13 @@ export default function Portfolio() {
             </motion.div>
           </section>
 
-          {/* ABOUT */}
-          <Section id="about" number={1} title="About">
-            <div className="max-w-2xl flex flex-col gap-5">
-              <p className="text-sm leading-relaxed text-white/55">
-                I&apos;m a software developer based in the Philippines who
-                builds on both sides of the stack and connects the pieces
-                with automation. I work on web applications and backend
-                systems, and I use AI integrations and workflow tools to
-                turn repetitive business processes into reliable automated
-                ones.
-              </p>
-
-              <p className="text-sm leading-relaxed text-white/55">
-                I learn by building: I pick a real problem, ship a working
-                version, and improve it from there.
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {aboutPoints.map((point) => (
-                  <span
-                    key={point}
-                    className="text-[11px] px-3 py-1.5 rounded-full text-white/55"
-                    style={{
-                      border: "1px solid rgba(220,20,60,0.22)",
-                      background: "rgba(220,20,60,0.05)",
-                    }}
-                  >
-                    {point}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Section>
-
           {/* PROJECTS */}
-          <Section id="projects" number={2} title="Projects">
+          <Section id="projects" number={1} title="Projects">
             <ProjectsSection />
           </Section>
 
-
           {/* SKILLS */}
-          <Section id="skills" number={3} title="Skills">
+          <Section id="skills" number={2} title="Skills">
             <div className="space-y-8">
               {/* Skills introduction */}
               <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -1268,7 +1218,10 @@ export default function Portfolio() {
                   <Code2 size={17} style={{ color: RED }} />
                   <div>
                     <p className="text-lg font-bold text-white/90 leading-none">
-                      {skillGroups.reduce((total, group) => total + group.items.length, 0)}
+                      {skillGroups.reduce(
+                        (total, group) => total + group.items.length,
+                        0
+                      )}
                     </p>
                     <p className="text-[9px] font-mono uppercase tracking-widest text-white/35 mt-1">
                       Technologies & Tools
@@ -1278,8 +1231,7 @@ export default function Portfolio() {
               </div>
 
               {/* Skill category dashboard */}
-
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 xl:grid-cols-6 gap-4">
                 {skillGroups.map(({ label, icon: GroupIcon, items }, index) => (
                   <motion.div
                     key={label}
@@ -1288,7 +1240,9 @@ export default function Portfolio() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: index * 0.06 }}
                     whileHover={{ y: -5 }}
-                    className={`group relative rounded-2xl p-5 overflow-hidden transition-all duration-300 ${index === skillGroups.length - 1 ? "xl:col-start-2" : ""
+                    className={`group relative rounded-2xl p-5 overflow-hidden transition-all duration-300 ${index === skillGroups.length - 1
+                      ? "sm:col-span-2 sm:w-2/3 sm:justify-self-center xl:col-span-2 xl:col-start-3 xl:w-full"
+                      : "xl:col-span-2"
                       }`}
                     style={{
                       background: "linear-gradient(145deg, #111111, #090909)",
@@ -1315,7 +1269,8 @@ export default function Portfolio() {
                       </div>
 
                       <span className="text-[10px] font-mono text-white/25">
-                        {String(index + 1).padStart(2, "0")} / {String(skillGroups.length).padStart(2, "0")}
+                        {String(index + 1).padStart(2, "0")} /{" "}
+                        {String(skillGroups.length).padStart(2, "0")}
                       </span>
                     </div>
 
@@ -1324,7 +1279,8 @@ export default function Portfolio() {
                         {label}
                       </h3>
                       <p className="text-[10px] text-white/30 mt-1">
-                        {items.length} {items.length === 1 ? "technology" : "technologies"}
+                        {items.length}{" "}
+                        {items.length === 1 ? "technology" : "technologies"}
                       </p>
                     </div>
 
@@ -1353,7 +1309,6 @@ export default function Portfolio() {
                   </motion.div>
                 ))}
               </div>
-
 
               {/* Technology ticker */}
               <div
@@ -1409,7 +1364,7 @@ export default function Portfolio() {
           </Section>
 
           {/* CERTIFICATIONS */}
-          <Section id="certifications" number={4} title="Certifications">
+          <Section id="certifications" number={3} title="Certifications">
             <div className="marquee">
               <div className="marquee-track">
                 {[false, true].map((hidden) => (
@@ -1431,9 +1386,8 @@ export default function Portfolio() {
             </div>
           </Section>
 
-
           {/* CONTACT */}
-          <Section id="contact" number={5} title="Contact">
+          <Section id="contact" number={4} title="Contact">
             <div
               className="relative overflow-hidden rounded-3xl"
               style={{
@@ -1625,6 +1579,7 @@ export default function Portfolio() {
               />
             </div>
           </Section>
+
           <footer className="py-10 text-center">
             <p className="text-[10px] font-mono tracking-widest uppercase text-white/20">
               © {new Date().getFullYear()} Patrick James Z. Villamayor
