@@ -2,62 +2,168 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Certificates: five cards shrink to fit the row, so there is no scrollbar */
+/* Certificates: sizes match the original portfolio (320x340 cards, 180px photo) */
+.marquee {
+    --cert-gap: 24px;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 18px 0 28px;
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
 .marquee-track {
     display: flex;
-    width: 200%;
-    animation: marquee 40s linear infinite;
+    width: max-content;
+    gap: var(--cert-gap);
+    animation: certMarquee 32s linear infinite;
 }
 
 .marquee-half {
-    flex: 0 0 50%;
     display: flex;
-    justify-content: space-around;
-    gap: 1rem;
-    padding-right: 1rem;
-}
-
-.cert-item {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 11rem;
+    gap: var(--cert-gap);
 }
 
 .marquee:hover .marquee-track {
     animation-play-state: paused;
 }
 
-@keyframes marquee {
+@keyframes certMarquee {
     from {
         transform: translateX(0);
     }
 
     to {
-        transform: translateX(-50%);
+        transform: translateX(calc(-50% - var(--cert-gap) / 2));
     }
 }
 
-/* Small screens: fixed-size cards that scroll by themselves (no scrollbar) */
-@media (max-width: 767px) {
-    .marquee-track {
-        width: max-content;
+.cert-item {
+    flex: 0 0 320px;
+    width: 320px;
+}
+
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 340px;
+    background: #101010;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-6px) scale(1.025);
+    border-color: #DC143C;
+    box-shadow: 0 25px 55px -25px rgba(220, 20, 60, 0.55), 0 0 25px rgba(220, 20, 60, 0.12);
+    filter: brightness(1.05);
+}
+
+.cert-preview {
+    width: 100%;
+    height: 180px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    overflow: hidden;
+}
+
+.cert-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-preview img {
+    transform: scale(1.025);
+}
+
+.cert-info {
+    padding: 18px;
+}
+
+.cert-date {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #DC143C;
+}
+
+.cert-info h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+    color: #f2f2f2;
+}
+
+.cert-info p {
+    font-size: 14px;
+    color: #a6a6a6;
+}
+
+@media (max-width: 768px) {
+    .marquee {
+        --cert-gap: 16px;
     }
 
-    .marquee-half {
-        flex: 0 0 auto;
-        justify-content: flex-start;
+    .marquee-track {
+        animation-duration: 26s;
     }
 
     .cert-item {
-        flex: 0 0 8rem;
+        flex-basis: 280px;
+        width: 280px;
+    }
+
+    .cert-card {
+        height: 320px;
+    }
+
+    .cert-preview {
+        height: 165px;
     }
 }
 
-/* Reduced motion: no animation, cards wrap into a normal grid */
+/* Project workflow chain: steps light up one after another */
+.wf-step {
+    animation: workflowPulse 6s ease-in-out infinite;
+}
+
+@keyframes workflowPulse {
+
+    0%,
+    70%,
+    100% {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+        color: inherit;
+    }
+
+    15%,
+    35% {
+        border-color: rgba(220, 20, 60, 0.65);
+        box-shadow: 0 0 18px rgba(220, 20, 60, 0.16);
+        color: #fff;
+    }
+}
+
+/* Reduced motion: no animation, cards wrap into a normal grid (no scrollbar) */
 @media (prefers-reduced-motion: reduce) {
     .marquee-track {
         animation: none;
         width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
     .marquee-half:nth-child(2) {
@@ -65,12 +171,11 @@
     }
 
     .marquee-half {
-        flex: 0 0 100%;
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    .cert-item {
-        flex: 0 0 8rem;
+    .wf-step {
+        animation: none;
     }
 }
