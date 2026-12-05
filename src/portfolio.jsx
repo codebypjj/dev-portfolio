@@ -35,11 +35,11 @@ const websiteProjects = [
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
     // Example: "/projects/beauty-salon/cover.png"
-    image: "",
+    image: "/projects/beauty-studio/beauty-studio.png",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
     // Example: "https://your-beauty-salon.vercel.app"
-    demo: "",
+    demo: "https://portfolio-project-sandy-three-37.vercel.app/",
 
     gallery: [],
     summary:
@@ -68,10 +68,10 @@ const websiteProjects = [
     category: "Website Development",
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
-    image: "",
+    image: "/projects/coffee-shop/coffee-shop.png",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
-    demo: "",
+    demo: "https://portfolio-projects-phi.vercel.app/",
 
     gallery: [],
     summary:
@@ -100,10 +100,10 @@ const websiteProjects = [
     category: "Website Development",
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
-    image: "",
+    image: "/projects/restaurant/restaurant.PNG",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
-    demo: "",
+    demo: "https://portfolio-projects-agwo.vercel.app/",
 
     gallery: [],
     summary:
@@ -132,10 +132,10 @@ const websiteProjects = [
     category: "Website Development",
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
-    image: "",
+    image: "/projects/construction-site/construction-site.png",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
-    demo: "",
+    demo: "https://portfolio-projects-3vz5.vercel.app/",
 
     gallery: [],
     summary:
@@ -584,7 +584,7 @@ const ProjectCase = ({ project, index }) => {
         <img
           src={cover}
           alt={`${project.title} preview`}
-          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.035]"
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.035]"
           loading="lazy"
         />
       ) : (
