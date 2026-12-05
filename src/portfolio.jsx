@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useSpring, useInView } from "framer-motion";
 import {
@@ -15,9 +14,8 @@ import {
 } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
 import { RiOpenaiFill } from "react-icons/ri";
-import { image, img } from "framer-motion/client";
 
-const ScrollProgress = ({ dark }) => {
+const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   return (
@@ -305,7 +303,7 @@ export default function Portfolio() {
 
   return (
     <div className="min-h-screen font-sans antialiased transition-colors duration-500" style={{ background: bg, color: textPrimary }}>
-      <ScrollProgress dark={dark} />
+      <ScrollProgress />
       <div className="flex flex-col lg:flex-row min-h-screen">
 
         {/* ── SIDEBAR ── */}
