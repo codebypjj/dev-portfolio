@@ -146,6 +146,52 @@ const ProjectCard = ({ project, index }) => (
   </motion.div>
 );
 
+const CertCard = ({ cert, index, hidden }) => {
+  const { name, url, image } = cert;
+  const href = url.startsWith("https://") ? url : image;
+  const cls = "group block w-full rounded-xl overflow-hidden transition-colors";
+  const inner = (
+    <>
+      <div className="aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
+        style={{ background: "#0a0a0a" }}>
+        {image ? (
+          <img src={image} alt={hidden ? "" : `${name} certificate`} loading="lazy"
+            className="w-full h-full object-contain group-hover:scale-[1.05] transition-transform duration-500" />
+        ) : (
+          <Award size={24} style={{ color: RED }} />
+        )}
+      </div>
+      <div className="flex items-center gap-2 p-3">
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-white/70 leading-snug">{name}</p>
+          <p className="text-[9px] font-mono text-white/30 mt-0.5">Tara AI Community</p>
+        </div>
+        {href && (
+          <ExternalLink size={11}
+            className="ml-auto flex-shrink-0 text-white/30 group-hover:text-red-500 transition-colors" />
+        )}
+      </div>
+    </>
+  );
+  return (
+    <motion.div
+      className="cert-item"
+      aria-hidden={hidden || undefined}
+      animate={{ y: [0, -6, 0] }}
+      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: index * 0.5 }}
+    >
+      {href ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined}
+          className={`${cls} hover:border-red-500/30`} style={card}>
+          {inner}
+        </a>
+      ) : (
+        <div className={cls} style={card}>{inner}</div>
+      )}
+    </motion.div>
+  );
+};
+
 const socials = [
   { href: GITHUB, Icon: Github, label: "GitHub" },
   { href: LINKEDIN, Icon: Linkedin, label: "LinkedIn" },
@@ -321,44 +367,20 @@ export default function Portfolio() {
 
           {/* CERTIFICATIONS */}
           <Section id="certifications" number={4} title="Certifications">
-            <div className="grid sm:grid-cols-2 gap-4">
-              {certifications.map(({ name, url, image }) => {
-                const href = url.startsWith("https://") ? url : image;
-                const inner = (
-                  <>
-                    <div className="aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
-                      style={{ background: "#0a0a0a" }}>
-                      {image ? (
-                        <img src={image} alt={`${name} certificate`} loading="lazy"
-                          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
-                      ) : (
-                        <Award size={28} style={{ color: RED }} />
-                      )}
-                    </div>
-                    <div className="flex items-center gap-3 p-4">
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium text-white/70">{name}</p>
-                        <p className="text-[10px] font-mono text-white/30 mt-0.5">Tara AI Community</p>
-                      </div>
-                      {href && (
-                        <ExternalLink size={12}
-                          className="ml-auto flex-shrink-0 text-white/30 group-hover:text-red-500 transition-colors" />
-                      )}
-                    </div>
-                  </>
-                );
-                return href ? (
-                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
-                    className="group block rounded-xl overflow-hidden transition-colors hover:border-red-500/30"
-                    style={card}>
-                    {inner}
-                  </a>
-                ) : (
-                  <div key={name} className="group block rounded-xl overflow-hidden" style={card}>
-                    {inner}
+            <div className="marquee overflow-hidden py-3"
+              style={{
+                maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+                WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+              }}>
+              <div className="marquee-track">
+                {[false, true].map((hidden) => (
+                  <div key={hidden ? "b" : "a"} className="marquee-half">
+                    {certifications.map((cert, i) => (
+                      <CertCard key={cert.name} cert={cert} index={i} hidden={hidden} />
+                    ))}
                   </div>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </Section>
 

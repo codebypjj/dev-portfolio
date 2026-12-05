@@ -1,3 +1,76 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Certificates: five cards shrink to fit the row, so there is no scrollbar */
+.marquee-track {
+    display: flex;
+    width: 200%;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee-half {
+    flex: 0 0 50%;
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    padding-right: 1rem;
+}
+
+.cert-item {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 11rem;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Small screens: fixed-size cards that scroll by themselves (no scrollbar) */
+@media (max-width: 767px) {
+    .marquee-track {
+        width: max-content;
+    }
+
+    .marquee-half {
+        flex: 0 0 auto;
+        justify-content: flex-start;
+    }
+
+    .cert-item {
+        flex: 0 0 8rem;
+    }
+}
+
+/* Reduced motion: no animation, cards wrap into a normal grid */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+        width: 100%;
+    }
+
+    .marquee-half:nth-child(2) {
+        display: none;
+    }
+
+    .marquee-half {
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cert-item {
+        flex: 0 0 8rem;
+    }
+}
