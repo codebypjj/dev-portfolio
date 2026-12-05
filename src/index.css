@@ -2,15 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Certificates: sizes match the original portfolio (320x340 cards, 180px photo) */
+/* =========================================
+   CERTIFICATIONS
+========================================= */
+
 .marquee {
     --cert-gap: 24px;
+
     position: relative;
     width: 100%;
     overflow: hidden;
     padding: 18px 0 28px;
-    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+
+    mask-image: linear-gradient(to right,
+            transparent,
+            black 6%,
+            black 94%,
+            transparent);
+
+    -webkit-mask-image: linear-gradient(to right,
+            transparent,
+            black 6%,
+            black 94%,
+            transparent);
 }
 
 .marquee-track {
@@ -53,13 +67,20 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 20px;
     overflow: hidden;
-    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, filter 0.35s ease;
+    text-decoration: none;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
 }
 
 .cert-card:hover {
     transform: translateY(-6px) scale(1.025);
     border-color: #DC143C;
-    box-shadow: 0 25px 55px -25px rgba(220, 20, 60, 0.55), 0 0 25px rgba(220, 20, 60, 0.12);
+    box-shadow:
+        0 25px 55px -25px rgba(220, 20, 60, 0.55),
+        0 0 25px rgba(220, 20, 60, 0.12);
     filter: brightness(1.05);
 }
 
@@ -111,6 +132,88 @@
     color: #a6a6a6;
 }
 
+/* =========================================
+   PROJECT WORKFLOW
+========================================= */
+
+.wf-step {
+    animation: workflowPulse 6s ease-in-out infinite;
+}
+
+@keyframes workflowPulse {
+
+    0%,
+    70%,
+    100% {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+        color: inherit;
+    }
+
+    15%,
+    35% {
+        border-color: rgba(220, 20, 60, 0.65);
+        box-shadow: 0 0 18px rgba(220, 20, 60, 0.16);
+        color: #fff;
+    }
+}
+
+
+/* =========================================
+   CLICKABLE PROJECT COVERS
+========================================= */
+
+.project-cover {
+    display: block;
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    text-decoration: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.project-cover:focus-visible {
+    outline: 2px solid #DC143C;
+    outline-offset: 5px;
+}
+
+.project-cover img {
+    transition: transform 0.5s ease;
+}
+
+.project-cover:hover {
+    border-color: rgba(220, 20, 60, 0.5);
+    box-shadow:
+        0 25px 55px -25px rgba(220, 20, 60, 0.2),
+        0 0 25px rgba(220, 20, 60, 0.08);
+}
+
+.project-cover:active {
+    transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-cover img {
+        transition: none;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid #DC143C;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 @media (max-width: 768px) {
     .marquee {
         --cert-gap: 16px;
@@ -134,31 +237,21 @@
     }
 }
 
-/* Project workflow chain: steps light up one after another */
-.wf-step {
-    animation: workflowPulse 6s ease-in-out infinite;
-}
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
-@keyframes workflowPulse {
-
-    0%,
-    70%,
-    100% {
-        border-color: rgba(255, 255, 255, 0.08);
-        box-shadow: none;
-        color: inherit;
-    }
-
-    15%,
-    35% {
-        border-color: rgba(220, 20, 60, 0.65);
-        box-shadow: 0 0 18px rgba(220, 20, 60, 0.16);
-        color: #fff;
-    }
-}
-
-/* Reduced motion: no animation, cards wrap into a normal grid (no scrollbar) */
 @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
     .marquee-track {
         animation: none;
         width: 100%;
