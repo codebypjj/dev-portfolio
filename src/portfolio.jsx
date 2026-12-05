@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
-  Mail, Download, Linkedin, Github, MapPin, ArrowRight, Award,
+  Mail, Download, Linkedin, Github, MapPin, ArrowRight, Award, ExternalLink,
   Code2, Layout, Server, Database, Plug, Brain, Wrench,
 } from "lucide-react";
 
@@ -74,11 +74,11 @@ const skillGroups = [
 
 // TODO: verify names, dates, and credential links before publishing.
 const certifications = [
-  "AI Automation with n8n",
-  "No Code Automation with Make.com",
-  "No Code Automation with Zapier",
-  "Prompt Engineering",
-  "HighLevel",
+  { name: "AI Automation with n8n", url: "", image: "/certs/n8n.png" },
+  { name: "No Code Automation with Make.com", url: "", image: "/certs/make.png" },
+  { name: "No Code Automation with Zapier", url: "", image: "/certs/zapier.png" },
+  { name: "Prompt Engineering", url: "", image: "/certs/prompt-engineering.png" },
+  { name: "HighLevel", url: "", image: "/certs/highlevel.png" },
 ];
 
 const ScrollProgress = () => {
@@ -321,19 +321,44 @@ export default function Portfolio() {
 
           {/* CERTIFICATIONS */}
           <Section id="certifications" number={4} title="Certifications">
-            <div className="grid sm:grid-cols-2 gap-3">
-              {certifications.map((c) => (
-                <div key={c} className="flex items-center gap-4 p-4 rounded-xl" style={card}>
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(220,38,38,0.08)" }}>
-                    <Award size={15} style={{ color: RED }} />
+            <div className="grid sm:grid-cols-2 gap-4">
+              {certifications.map(({ name, url, image }) => {
+                const href = url.startsWith("https://") ? url : image;
+                const inner = (
+                  <>
+                    <div className="aspect-[4/3] w-full overflow-hidden flex items-center justify-center"
+                      style={{ background: "#0a0a0a" }}>
+                      {image ? (
+                        <img src={image} alt={`${name} certificate`} loading="lazy"
+                          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
+                      ) : (
+                        <Award size={28} style={{ color: RED }} />
+                      )}
+                    </div>
+                    <div className="flex items-center gap-3 p-4">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-white/70">{name}</p>
+                        <p className="text-[10px] font-mono text-white/30 mt-0.5">Tara AI Community</p>
+                      </div>
+                      {href && (
+                        <ExternalLink size={12}
+                          className="ml-auto flex-shrink-0 text-white/30 group-hover:text-red-500 transition-colors" />
+                      )}
+                    </div>
+                  </>
+                );
+                return href ? (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                    className="group block rounded-xl overflow-hidden transition-colors hover:border-red-500/30"
+                    style={card}>
+                    {inner}
+                  </a>
+                ) : (
+                  <div key={name} className="group block rounded-xl overflow-hidden" style={card}>
+                    {inner}
                   </div>
-                  <div>
-                    <p className="text-xs font-medium text-white/70">{c}</p>
-                    <p className="text-[10px] font-mono text-white/30 mt-0.5">Tara AI Community</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </Section>
 
