@@ -35,7 +35,7 @@ const websiteProjects = [
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
     // Example: "/projects/beauty-salon/cover.png"
-    image: "/projects/beauty-studio/beauty-studio.PNG",
+    image: "/projects/beauty-studio/beauty-studio.png",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
     // Example: "https://your-beauty-salon.vercel.app"
