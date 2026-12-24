@@ -35,7 +35,7 @@ const websiteProjects = [
 
     // ADD YOUR WEBSITE COVER IMAGE PATH HERE
     // Example: "/projects/beauty-salon/cover.png"
-    image: "/projects/beauty-studio/beauty-studio.png",
+    image: "/projects/beauty-studio/beauty-studio.PNG",
 
     // ADD YOUR DEPLOYED WEBSITE URL HERE
     // Example: "https://your-beauty-salon.vercel.app"
@@ -784,32 +784,16 @@ const ProjectCase = ({ project, index }) => {
           ))}
         </div>
 
-        {(project.demo || project.source) && (
-          <div className="flex flex-wrap gap-4 mt-5">
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/50 hover:text-red-500 transition-colors"
-              >
-                <ExternalLink size={12} />
-                Live demo
-              </a>
-            )}
-
-            {project.source && (
-              <a
-                href={project.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/50 hover:text-red-500 transition-colors"
-              >
-                <Github size={12} />
-                Source
-              </a>
-            )}
-          </div>
+        {project.source && (
+          <a
+            href={project.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/50 hover:text-red-500 transition-colors"
+          >
+            <Github size={12} />
+            Source
+          </a>
         )}
       </div>
 
