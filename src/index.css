@@ -3,12 +3,467 @@
 @tailwind utilities;
 
 /* =========================================
+   GITHUB-INSPIRED PORTFOLIO
+========================================= */
+
+:root {
+    --github-bg: #080808;
+    --github-panel: #101010;
+    --github-border: rgba(255, 255, 255, 0.08);
+    --github-text: #f2f2f2;
+    --github-muted: #a6a6a6;
+    --github-blue: #DC143C;
+    --github-red: #DC143C;
+}
+
+/* Main background */
+
+#root>div {
+    background: var(--github-bg) !important;
+    color: var(--github-text);
+}
+
+#root>div>div {
+    background: var(--github-bg);
+}
+
+/* =========================================
+   SIDEBAR / PROFILE
+========================================= */
+
+#root aside {
+    width: 35% !important;
+    max-width: 440px;
+    min-width: 340px;
+    background: var(--github-bg) !important;
+    border-right: 1px solid var(--github-border);
+    padding: 0;
+}
+
+#root aside>div {
+    padding: 28px 32px;
+    gap: 24px;
+}
+
+/* Profile image */
+
+#root aside .w-20.h-20 {
+    width: min(100%, 360px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 50% !important;
+    border: 2px solid var(--github-border) !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+#root aside .w-20.h-20 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Profile name */
+
+#root aside h1 {
+    font-size: clamp(22px, 2.2vw, 30px) !important;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+    color: var(--github-text) !important;
+}
+
+#root aside h1+p {
+    font-size: 15px !important;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--github-muted) !important;
+}
+
+/* Location */
+
+#root aside .text-\[10px\] {
+    color: var(--github-muted);
+}
+
+/* Resume button */
+
+#root aside a[download] {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border);
+    border-radius: 8px !important;
+    color: var(--github-text);
+    font-size: 13px;
+    padding: 10px;
+    transition: background 0.2s ease;
+}
+
+#root aside a[download]:hover {
+    background: #1a1a1a !important;
+}
+
+/* Social buttons */
+
+#root aside .grid.grid-cols-3 a {
+    border: 1px solid var(--github-border) !important;
+    border-radius: 8px;
+    color: var(--github-muted);
+}
+
+#root aside .grid.grid-cols-3 a:hover {
+    color: var(--github-red);
+    background: rgba(220, 20, 60, 0.08);
+}
+
+/* Sidebar navigation */
+
+#root aside nav {
+    border-top: 1px solid var(--github-border);
+    padding-top: 18px;
+}
+
+#root aside nav button {
+    color: var(--github-muted) !important;
+    border-radius: 6px;
+    padding: 9px 12px;
+}
+
+#root aside nav button:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--github-text) !important;
+}
+
+#root aside nav button span {
+    background: var(--github-border) !important;
+}
+
+#root aside nav button[style*="rgba(220"] {
+    color: var(--github-red) !important;
+    background: rgba(220, 20, 60, 0.08) !important;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+#root main {
+    padding: 28px 36px 60px !important;
+    min-width: 0;
+    max-width: 1600px;
+}
+
+/* =========================================
+   README / HERO PANEL
+========================================= */
+
+#hero {
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    padding: 34px 36px !important;
+    margin-bottom: 32px;
+    border: 1px solid var(--github-border);
+    border-radius: 8px;
+    background: transparent;
+}
+
+#hero>div {
+    max-width: none !important;
+    width: 100%;
+}
+
+#hero>div>p:first-child {
+    color: var(--github-muted) !important;
+    margin-bottom: 22px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+}
+
+/* Hero heading */
+
+#hero h2 {
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: clamp(30px, 3.5vw, 46px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -1.5px;
+    color: var(--github-text) !important;
+    margin-bottom: 22px;
+}
+
+#hero h2 span {
+    color: var(--github-red) !important;
+}
+
+/* Hero description */
+
+#hero>div>p:nth-of-type(2) {
+    color: var(--github-muted) !important;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+
+/* Hero button */
+
+#hero button {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border);
+    border-radius: 6px;
+    color: var(--github-text);
+    padding: 10px 18px;
+}
+
+#hero button:hover {
+    background: #1a1a1a !important;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+#root main section:not(#hero) {
+    padding-top: 28px !important;
+    padding-bottom: 42px !important;
+}
+
+#root main section:not(#hero)>div:first-child {
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+#root main section:not(#hero)>div:first-child>span,
+#root main section:not(#hero)>div:first-child>div {
+    color: var(--github-muted) !important;
+    background: var(--github-border) !important;
+}
+
+#root main section:not(#hero)>div:first-child h2 {
+    color: var(--github-text) !important;
+    font-size: 22px;
+}
+
+/* =========================================
+   PROJECT FILTERS
+========================================= */
+
+#root main [aria-label="Filter projects by category"] {
+    margin-bottom: 28px;
+}
+
+#root main [aria-label="Filter projects by category"] button {
+    border: 1px solid var(--github-border) !important;
+    background: transparent !important;
+    color: var(--github-muted) !important;
+    border-radius: 6px !important;
+    padding: 7px 13px;
+}
+
+#root main [aria-label="Filter projects by category"] button[aria-pressed="true"] {
+    background: rgba(220, 20, 60, 0.12) !important;
+    border-color: rgba(220, 20, 60, 0.5) !important;
+    color: var(--github-red) !important;
+}
+
+/* =========================================
+   PROJECT COLLECTIONS
+========================================= */
+
+#root main .flex.flex-col.gap-20 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#root main .flex.flex-col.gap-20>article {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--github-border);
+    border-radius: 8px;
+    background: transparent;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+#root main .flex.flex-col.gap-20>article:hover {
+    border-color: var(--github-red);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+/* Project image */
+
+#root main .flex.flex-col.gap-20>article>div:first-child {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+#root main .project-cover {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    border: 1px solid var(--github-border);
+}
+
+#root main .project-cover img {
+    object-fit: cover;
+}
+
+/* Project details */
+
+#root main .flex.flex-col.gap-20>article>div:last-of-type {
+    width: 100%;
+}
+
+#root main .flex.flex-col.gap-20>article h3 {
+    color: var(--github-red) !important;
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 9px;
+}
+
+#root main .flex.flex-col.gap-20>article h3:hover {
+    text-decoration: underline;
+}
+
+#root main .flex.flex-col.gap-20>article p {
+    color: var(--github-muted) !important;
+}
+
+/* Project category */
+
+#root main .flex.flex-col.gap-20>article>div:last-of-type>div:first-child span {
+    color: var(--github-muted) !important;
+}
+
+/* Problem and solution */
+
+#root main .flex.flex-col.gap-20>article .grid.sm\:grid-cols-2 {
+    grid-template-columns: 1fr;
+}
+
+#root main .flex.flex-col.gap-20>article .grid.sm\:grid-cols-2>div {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border: 1px solid var(--github-border) !important;
+    border-radius: 6px !important;
+}
+
+/* Project feature list */
+
+#root main .flex.flex-col.gap-20>article h4 {
+    color: var(--github-text) !important;
+}
+
+#root main .flex.flex-col.gap-20>article li {
+    color: var(--github-muted) !important;
+}
+
+/* Technology chips */
+
+#root main .flex.flex-col.gap-20>article span[class*="rounded-lg"] {
+    border-radius: 5px;
+}
+
+/* Project workflow */
+
+#root main .flex.flex-col.gap-20>article>div:last-of-type>div:last-child {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border: 1px solid var(--github-border) !important;
+    border-radius: 6px !important;
+}
+
+.wf-step {
+    animation: workflowPulse 6s ease-in-out infinite;
+}
+
+@keyframes workflowPulse {
+
+    0%,
+    70%,
+    100% {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+        color: inherit;
+    }
+
+    15%,
+    35% {
+        border-color: rgba(220, 20, 60, 0.65);
+        box-shadow: 0 0 14px rgba(220, 20, 60, 0.16);
+        color: #fff;
+    }
+}
+
+/* Project links */
+
+#root main .flex.flex-col.gap-20>article a {
+    color: var(--github-red);
+}
+
+#root main .flex.flex-col.gap-20>article a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   SKILLS
+========================================= */
+
+#root main #skills .group {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border) !important;
+    border-radius: 8px !important;
+    box-shadow: none;
+}
+
+#root main #skills .group:hover {
+    border-color: var(--github-red) !important;
+}
+
+#root main #skills .group h3 {
+    color: var(--github-text) !important;
+}
+
+#root main #skills .group p {
+    color: var(--github-muted) !important;
+}
+
+#root main #skills .group>div>div {
+    border-radius: 6px;
+}
+
+#root main #skills .group>div>div span {
+    color: var(--github-text) !important;
+}
+
+#root main #skills .group>div:first-child>div {
+    background: rgba(220, 20, 60, 0.08) !important;
+    border-color: rgba(220, 20, 60, 0.18) !important;
+}
+
+#root main #skills .group>div:first-child>div svg {
+    color: var(--github-red) !important;
+}
+
+#root main #skills .rounded-xl {
+    border-radius: 7px !important;
+}
+
+/* Technology ticker */
+
+#root main #skills .relative.overflow-hidden.rounded-xl {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border);
+}
+
+/* =========================================
    CERTIFICATIONS
 ========================================= */
 
 .marquee {
-    --cert-gap: 24px;
-
+    --cert-gap: 20px;
     position: relative;
     width: 100%;
     overflow: hidden;
@@ -16,14 +471,14 @@
 
     mask-image: linear-gradient(to right,
             transparent,
-            black 6%,
-            black 94%,
+            black 5%,
+            black 95%,
             transparent);
 
     -webkit-mask-image: linear-gradient(to right,
             transparent,
-            black 6%,
-            black 94%,
+            black 5%,
+            black 95%,
             transparent);
 }
 
@@ -54,39 +509,37 @@
 }
 
 .cert-item {
-    flex: 0 0 320px;
-    width: 320px;
+    flex: 0 0 300px;
+    width: 300px;
 }
 
 .cert-card {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 340px;
-    background: #101010;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
+    height: 330px;
+    background: var(--github-panel);
+    border: 1px solid var(--github-border);
+    border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
     transition:
-        transform 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease,
-        filter 0.35s ease;
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .cert-card:hover {
-    transform: translateY(-6px) scale(1.025);
-    border-color: #DC143C;
+    transform: translateY(-4px);
+    border-color: var(--github-red);
     box-shadow:
-        0 25px 55px -25px rgba(220, 20, 60, 0.55),
-        0 0 25px rgba(220, 20, 60, 0.12);
-    filter: brightness(1.05);
+        0 12px 30px rgba(0, 0, 0, 0.2),
+        0 0 18px rgba(220, 20, 60, 0.1);
 }
 
 .cert-preview {
     width: 100%;
-    height: 180px;
+    height: 175px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -107,7 +560,7 @@
 }
 
 .cert-info {
-    padding: 18px;
+    padding: 17px;
 }
 
 .cert-date {
@@ -116,48 +569,59 @@
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: #DC143C;
+    letter-spacing: 0.1em;
+    color: var(--github-red);
 }
 
 .cert-info h3 {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.3;
     margin-bottom: 8px;
-    color: #f2f2f2;
+    color: var(--github-text);
 }
 
 .cert-info p {
-    font-size: 14px;
-    color: #a6a6a6;
+    font-size: 13px;
+    color: var(--github-muted);
 }
 
 /* =========================================
-   PROJECT WORKFLOW
+   CONTACT
 ========================================= */
 
-.wf-step {
-    animation: workflowPulse 6s ease-in-out infinite;
+#root main #contact>div:last-child {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border) !important;
+    border-radius: 8px !important;
 }
 
-@keyframes workflowPulse {
-
-    0%,
-    70%,
-    100% {
-        border-color: rgba(255, 255, 255, 0.08);
-        box-shadow: none;
-        color: inherit;
-    }
-
-    15%,
-    35% {
-        border-color: rgba(220, 20, 60, 0.65);
-        box-shadow: 0 0 18px rgba(220, 20, 60, 0.16);
-        color: #fff;
-    }
+#root main #contact h3 {
+    font-family: Inter, system-ui, sans-serif !important;
+    color: var(--github-text) !important;
 }
 
+#root main #contact h3 span {
+    color: var(--github-red) !important;
+}
+
+#root main #contact a[href^="mailto:"] {
+    background: var(--github-panel) !important;
+    border: 1px solid var(--github-border);
+    box-shadow: none !important;
+}
+
+#root main #contact a[href^="mailto:"]:hover {
+    background: #1a1a1a !important;
+}
+
+#root main #contact a[href*="linkedin"],
+#root main #contact a[href*="github"] {
+    border-color: var(--github-border) !important;
+}
+
+#root main #contact a:hover {
+    color: var(--github-red);
+}
 
 /* =========================================
    CLICKABLE PROJECT COVERS
@@ -174,7 +638,7 @@
 }
 
 .project-cover:focus-visible {
-    outline: 2px solid #DC143C;
+    outline: 2px solid var(--github-red);
     outline-offset: 5px;
 }
 
@@ -185,18 +649,12 @@
 .project-cover:hover {
     border-color: rgba(220, 20, 60, 0.5);
     box-shadow:
-        0 25px 55px -25px rgba(220, 20, 60, 0.2),
-        0 0 25px rgba(220, 20, 60, 0.08);
+        0 12px 30px rgba(0, 0, 0, 0.2),
+        0 0 18px rgba(220, 20, 60, 0.08);
 }
 
 .project-cover:active {
     transform: scale(0.99);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-cover img {
-        transition: none;
-    }
 }
 
 /* =========================================
@@ -206,7 +664,7 @@
 button:focus-visible,
 a:focus-visible,
 [role="button"]:focus-visible {
-    outline: 2px solid #DC143C;
+    outline: 2px solid var(--github-red);
     outline-offset: 4px;
 }
 
@@ -214,7 +672,66 @@ a:focus-visible,
    RESPONSIVE
 ========================================= */
 
+@media (max-width: 1023px) {
+    #root>div>div {
+        flex-direction: column;
+    }
+
+    #root aside {
+        width: 100% !important;
+        max-width: none;
+        min-width: 0;
+        height: auto !important;
+        position: relative !important;
+        border-right: none;
+        border-bottom: 1px solid var(--github-border);
+        overflow: visible;
+    }
+
+    #root aside>div {
+        padding: 24px;
+    }
+
+    #root aside .w-20.h-20 {
+        width: min(60vw, 260px) !important;
+    }
+
+    #root aside nav {
+        display: none !important;
+    }
+
+    #root main {
+        width: 100%;
+        padding: 24px !important;
+    }
+
+    #hero {
+        min-height: auto !important;
+    }
+}
+
 @media (max-width: 768px) {
+    #root main .flex.flex-col.gap-20 {
+        grid-template-columns: 1fr;
+    }
+
+    #root main {
+        padding: 18px !important;
+    }
+
+    #hero {
+        padding: 26px 22px !important;
+    }
+
+    #hero h2 {
+        font-size: 30px !important;
+    }
+
+    #root main section:not(#hero) {
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+    }
+
     .marquee {
         --cert-gap: 16px;
     }
@@ -224,16 +741,42 @@ a:focus-visible,
     }
 
     .cert-item {
-        flex-basis: 280px;
-        width: 280px;
+        flex-basis: 270px;
+        width: 270px;
     }
 
     .cert-card {
-        height: 320px;
+        height: 315px;
     }
 
     .cert-preview {
-        height: 165px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 480px) {
+    #root aside>div {
+        padding: 20px;
+    }
+
+    #root aside h1 {
+        font-size: 21px !important;
+    }
+
+    #root main {
+        padding: 14px !important;
+    }
+
+    #hero {
+        padding: 22px 18px !important;
+    }
+
+    #hero h2 {
+        font-size: 26px !important;
+    }
+
+    #root main .flex.flex-col.gap-20>article {
+        padding: 14px;
     }
 }
 
@@ -270,5 +813,9 @@ a:focus-visible,
 
     .wf-step {
         animation: none;
+    }
+
+    .project-cover img {
+        transition: none;
     }
 }
