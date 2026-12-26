@@ -1028,7 +1028,7 @@ export default function Portfolio() {
                 }}
               >
                 <img
-                  src="/picture_profile.png"
+                  src="/profile.jpg"
                   alt="Patrick James Villamayor"
                   className="w-full h-full object-cover"
                 />
